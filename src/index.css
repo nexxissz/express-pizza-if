@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --color-obsidian: #0A0A0C;
+  --color-surface: #111115;
+  --color-surface-raised: #17171D;
+  --color-ember: #E85D2A;
+  --color-ember-soft: #F28B50;
+  --color-cream: #F5F2EE;
+  --color-stone-muted: #A19D96;
+}
+
+@layer base {
+  html {
+    background-color: #0A0A0C;
+    color: #F5F2EE;
+    font-family: var(--font-sans);
+    letter-spacing: 0.005em;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #0A0A0C;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.ember-glow {
+  background: radial-gradient(
+    650px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(232, 93, 42, 0.11),
+    transparent 42%
+  );
+}
+
+.hero-ambient {
+  background:
+    radial-gradient(ellipse 60% 45% at 75% 25%, rgba(232, 93, 42, 0.16), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 15% 80%, rgba(245, 158, 11, 0.07), transparent 75%);
+}
+
+/* Subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0C;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(232, 93, 42, 0.45);
+}
